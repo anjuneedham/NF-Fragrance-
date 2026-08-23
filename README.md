@@ -29,13 +29,25 @@ npm i -g netlify-cli
 netlify deploy --prod --dir .
 ```
 
-### After the first deploy
+### After the first deploy — set your domain (required)
 
-- Replace `nffragrance.netlify.app` in `sitemap.xml`, `robots.txt`, and the
-  `<link rel="canonical">` tags with your real domain.
+The canonical tags, `sitemap.xml` and `robots.txt` ship with the placeholder
+domain `nffragrance.netlify.app`, which resolves nowhere. Point them at your
+real URL in one command:
+
+```bash
+./scripts/set-domain.sh https://your-site.netlify.app
+```
+
+Run it again any time the domain changes (e.g. when you attach a custom
+domain). Leaving the placeholder in place means search engines and social
+cards will point at a dead host.
+
 - Form submissions (contact + newsletter) appear under **Site → Forms** in the
   Netlify dashboard. They work automatically — `data-netlify="true"` is already
   on both forms, with honeypot spam protection.
+- The social preview image is `assets/img/og-cover.png` (1200×630). Regenerate
+  or replace it if you change the branding.
 
 ---
 
@@ -141,7 +153,8 @@ _redirects          Pretty-URL fallbacks
 assets/css/         Single stylesheet
 assets/js/data.js   Product catalog + stock  ← edit this
 assets/js/app.js    Cart, card rendering, shared UI
-assets/img/         SVG bottle art + favicon
+assets/img/         SVG bottle art, favicon, og-cover.png
+scripts/            set-domain.sh — rewrites the placeholder domain
 ```
 
 ## Local preview
