@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>Fragrance Details · NF Fragrance</title>
+  <meta name="description" content="Full notes, sizes and live stock for every fragrance in the NF Fragrance collection.">
+  <link rel="canonical" href="https://nffragrance.netlify.app/product.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fragrance Details · NF Fragrance">
+  <meta property="og:description" content="Full notes, sizes and live stock for every fragrance in the NF Fragrance collection.">
+  <meta property="og:image" content="assets/img/sauvage.svg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">Free U.S. shipping over $75 · 100% authentic, sourced from authorized distributors</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+    <a class="logo" href="index.html">
+      <span class="mark">NF</span><span class="word">Fragrance</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#story">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cart-btn" href="cart.html">Cart <span class="cart-count" data-cart-count style="display:none">0</span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="crumb-name">Product</span>
+    </nav>
+  </div>
+
+  <div class="wrap" id="pdp-root">
+    <div class="empty" style="margin:60px 0">
+      <h3>Loading…</h3>
+    </div>
+  </div>
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Keep looking</span>
+          <h2>You might also like</h2>
+        </div>
+        <a class="link-more" href="shop.html">View all →</a>
+      </div>
+      <div class="grid" id="related-grid"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  const root = document.getElementById("pdp-root");
+  const id = new URLSearchParams(location.search).get("id");
+  const p = id ? NF.find(id) : null;
+
+  if (!p) {
+    document.title = "Not found · NF Fragrance";
+    root.innerHTML = `
+      <div class="empty" style="margin:60px 0">
+        <h3>We couldn't find that fragrance</h3>
+        <p>It may have been renamed or removed from the catalog.</p>
+        <a class="btn btn-gold" href="shop.html">Back to the shop</a>
+      </div>`;
+    document.getElementById("related-grid").innerHTML = NF.products.slice(0, 4).map(cardHTML).join("");
+    return;
+  }
+
+  document.title = `${p.name} by ${p.brand} · NF Fragrance`;
+  document.getElementById("crumb-name").textContent = p.name;
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute("content", `${p.name} by ${p.brand} — ${p.blurb}`);
+
+  /* first size that is actually available */
+  let selected = p.variants.find((v) => v.stock > 0) || p.variants[0];
+  let qty = 1;
+
+  const noteList = (arr) => arr.map((n) => `<li>${n}</li>`).join("");
+
+  function render() {
+    const s = stockLabel(selected.stock);
+    const save = Math.round(((selected.retail - selected.price) / selected.retail) * 100);
+    root.innerHTML = `
+    <div class="pdp">
+      <div class="pdp-media">
+        <img src="${p.image}" alt="${p.brand} ${p.name} bottle" width="400" height="520">
+      </div>
+      <div class="pdp-info">
+        <div>
+          <span class="eyebrow">${p.brand}</span>
+          <h1 style="font-size:clamp(2.1rem,4.4vw,3.2rem);margin-top:10px">${p.name}</h1>
+          <p class="card-family" style="margin-top:8px">${p.family} · For ${p.gender} · Introduced ${p.year}</p>
+        </div>
+
+        <div class="stars"><span class="s">${stars(p.rating)}</span> ${p.rating} · ${p.reviews.toLocaleString()} reviews</div>
+
+        <p class="lede">${p.blurb}</p>
+
+        <div class="pdp-price">
+          <span class="now">${NF.money(selected.price)}</span>
+          <span class="retail" style="font-size:1rem">${NF.money(selected.retail)}</span>
+          ${save > 0 ? `<span class="save-pill">Save ${save}%</span>` : ""}
+        </div>
+
+        <div>
+          <p class="field" style="margin-bottom:10px"><label>Size</label></p>
+          <div class="sizes" role="group" aria-label="Choose a size">
+            ${p.variants.map((v, i) => `
+              <button class="size-opt" data-i="${i}" ${v.stock === 0 ? "disabled" : ""}
+                      aria-pressed="${v.size === selected.size}">
+                <span class="s1">${v.size}</span>
+                <span class="s2">${NF.money(v.price)}${v.stock === 0 ? " · Sold out" : ""}</span>
+              </button>`).join("")}
+          </div>
+        </div>
+
+        <p class="stock ${s.cls}" style="font-size:.86rem">${s.text}${selected.stock > 0 ? ` · ships in 1 business day` : ""}</p>
+
+        <div class="buy-row">
+          <div class="qty" role="group" aria-label="Quantity">
+            <button type="button" data-q="-1" aria-label="Decrease quantity">−</button>
+            <span id="qty-val" aria-live="polite">${qty}</span>
+            <button type="button" data-q="1" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn-gold" id="add-btn" ${selected.stock === 0 ? "disabled" : ""}>
+            ${selected.stock === 0 ? "Sold out" : "Add to cart"}
+          </button>
+          <a class="btn btn-ghost" href="cart.html">View cart</a>
+        </div>
+
+        <div class="notes">
+          <div><h4>Top</h4><ul>${noteList(p.notes.top)}</ul></div>
+          <div><h4>Heart</h4><ul>${noteList(p.notes.heart)}</ul></div>
+          <div><h4>Base</h4><ul>${noteList(p.notes.base)}</ul></div>
+        </div>
+
+        <dl class="spec">
+          <div><dt>Concentration</dt><dd>${selected.size.replace(/^[\d.]+\s?oz\s?/, "")}</dd></div>
+          <div><dt>Scent family</dt><dd>${p.family}</dd></div>
+          <div><dt>Shipping</dt><dd>Free over $75 · $7.95 under</dd></div>
+          <div><dt>Returns</dt><dd>30 days, unopened</dd></div>
+        </dl>
+      </div>
+    </div>`;
+
+    root.querySelectorAll(".size-opt").forEach((b) =>
+      b.addEventListener("click", () => {
+        selected = p.variants[Number(b.dataset.i)];
+        qty = 1;
+        render();
+      })
+    );
+    root.querySelectorAll("[data-q]").forEach((b) =>
+      b.addEventListener("click", () => {
+        qty = Math.max(1, Math.min(qty + Number(b.dataset.q), Math.max(selected.stock, 1)));
+        document.getElementById("qty-val").textContent = qty;
+      })
+    );
+    const add = document.getElementById("add-btn");
+    if (add && selected.stock > 0) {
+      add.addEventListener("click", () => {
+        Cart.add(p.id, selected.size, qty);
+        toast(`${p.name} (${selected.size}) added to your cart`);
+      });
+    }
+  }
+
+  render();
+
+  document.getElementById("related-grid").innerHTML =
+    NF.products.filter((x) => x.id !== p.id).map(cardHTML).join("");
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="index.html"><span class="mark">NF</span><span class="word">Fragrance</span></a>
+        <p class="lede" style="margin-top:14px;font-size:.92rem">
+          Designer fragrance at honest prices. Every bottle we ship is full-size,
+          factory-sealed and sourced from authorized distributors.
+        </p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All Fragrances</a></li>
+          <li><a href="product.html?id=sauvage-edp">Sauvage</a></li>
+          <li><a href="product.html?id=territoire">Territoire</a></li>
+          <li><a href="product.html?id=bleu-de-chanel">Bleu de Chanel</a></li>
+          <li><a href="product.html?id=eros">Eros</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html#shipping">Shipping &amp; Returns</a></li>
+          <li><a href="contact.html#authenticity">Authenticity</a></li>
+          <li><a href="cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@nffragrance.com">hello@nffragrance.com</a></li>
+          <li><a href="tel:+18005550137">1-800-555-0137</a></li>
+          <li><span style="color:var(--muted)">Mon–Fri, 9am–6pm ET</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">
+      NF Fragrance is an independent retailer. All trademarks and brand names are the property of their
+      respective owners. We are not affiliated with, sponsored by, or endorsed by any of the brands sold
+      on this site. Prices shown are our retail prices; comparison prices reflect typical department-store pricing.
+    </p>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> NF Fragrance. All rights reserved.</span>
+      <span>Made for the fragrance obsessed.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

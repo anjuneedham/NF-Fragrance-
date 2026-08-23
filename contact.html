@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>Contact Us · NF Fragrance</title>
+  <meta name="description" content="Questions about an order, a batch code or a restock? Contact the NF Fragrance team.">
+  <link rel="canonical" href="https://nffragrance.netlify.app/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact Us · NF Fragrance">
+  <meta property="og:description" content="Questions about an order, a batch code or a restock? Contact the NF Fragrance team.">
+  <meta property="og:image" content="assets/img/sauvage.svg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">Free U.S. shipping over $75 · 100% authentic, sourced from authorized distributors</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="menu-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+    <a class="logo" href="index.html">
+      <span class="mark">NF</span><span class="word">Fragrance</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#story">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cart-btn" href="cart.html">Cart <span class="cart-count" data-cart-count style="display:none">0</span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap" style="padding:56px 0 10px">
+    <span class="eyebrow">We're a phone call away</span>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.2rem);margin-top:12px">Contact NF Fragrance</h1>
+    <p class="lede" style="margin-top:14px">
+      Questions about a batch code, a size that's out of stock, or an order already on its way —
+      send a note and a person answers, usually same day.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top:44px">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <!-- Netlify Forms: submissions land in your Netlify dashboard, no backend needed -->
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html">
+          <input type="hidden" name="form-name" value="contact">
+          <p hidden><label>Leave blank: <input name="bot-field"></label></p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" type="text" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" type="email" name="email" required autocomplete="email">
+            </div>
+            <div class="field full">
+              <label for="c-topic">Topic</label>
+              <select id="c-topic" name="topic">
+                <option>Order status</option>
+                <option>Authenticity / batch code</option>
+                <option>Restock request</option>
+                <option>Returns &amp; exchanges</option>
+                <option>Wholesale enquiry</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="c-msg">Message</label>
+              <textarea id="c-msg" name="message" rows="6" required></textarea>
+            </div>
+            <div class="full">
+              <button class="btn btn-gold" type="submit">Send message</button>
+              <p class="form-note" style="margin-top:12px">
+                We reply Monday–Friday, 9am–6pm ET. Order questions? Include your order number.
+              </p>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="split-copy">
+        <div class="summary" style="position:static">
+          <h3>Reach us directly</h3>
+          <div class="summary-row"><span>Email</span><a href="mailto:hello@nffragrance.com" style="color:var(--gold-soft)">hello@nffragrance.com</a></div>
+          <div class="summary-row"><span>Phone</span><a href="tel:+18005550137" style="color:var(--gold-soft)">1-800-555-0137</a></div>
+          <div class="summary-row"><span>Hours</span><span>Mon–Fri, 9am–6pm ET</span></div>
+        </div>
+
+        <div id="shipping" style="margin-top:26px">
+          <h3 style="margin-bottom:10px">Shipping &amp; returns</h3>
+          <ul class="checklist">
+            <li>Free U.S. shipping on orders over $75; flat $7.95 below that.</li>
+            <li>Orders placed before 2pm ET ship the same business day.</li>
+            <li>30-day returns on unopened, factory-sealed bottles.</li>
+            <li>Opened bottles can't be returned — fragrance is a sealed-goods category.</li>
+          </ul>
+        </div>
+
+        <div id="authenticity" style="margin-top:26px">
+          <h3 style="margin-bottom:10px">Authenticity</h3>
+          <ul class="checklist">
+            <li>Every bottle is full-size and factory-sealed — never a tester or decant.</li>
+            <li>We buy through authorized distributors with documented supply chains.</li>
+            <li>Ask before your order ships and we'll send the batch code.</li>
+            <li>If anything looks off on arrival, we pay return shipping and refund in full.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="index.html"><span class="mark">NF</span><span class="word">Fragrance</span></a>
+        <p class="lede" style="margin-top:14px;font-size:.92rem">
+          Designer fragrance at honest prices. Every bottle we ship is full-size,
+          factory-sealed and sourced from authorized distributors.
+        </p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All Fragrances</a></li>
+          <li><a href="product.html?id=sauvage-edp">Sauvage</a></li>
+          <li><a href="product.html?id=territoire">Territoire</a></li>
+          <li><a href="product.html?id=bleu-de-chanel">Bleu de Chanel</a></li>
+          <li><a href="product.html?id=eros">Eros</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html#shipping">Shipping &amp; Returns</a></li>
+          <li><a href="contact.html#authenticity">Authenticity</a></li>
+          <li><a href="cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@nffragrance.com">hello@nffragrance.com</a></li>
+          <li><a href="tel:+18005550137">1-800-555-0137</a></li>
+          <li><span style="color:var(--muted)">Mon–Fri, 9am–6pm ET</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">
+      NF Fragrance is an independent retailer. All trademarks and brand names are the property of their
+      respective owners. We are not affiliated with, sponsored by, or endorsed by any of the brands sold
+      on this site. Prices shown are our retail prices; comparison prices reflect typical department-store pricing.
+    </p>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> NF Fragrance. All rights reserved.</span>
+      <span>Made for the fragrance obsessed.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

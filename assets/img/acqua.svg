@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-label="Acqua di Gio by Giorgio Armani bottle">
+  <defs>
+    <linearGradient id="aq-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4a5c"/><stop offset="20%" stop-color="#8fc6d6"/>
+      <stop offset="50%" stop-color="#3e7f95"/><stop offset="78%" stop-color="#7ab4c8"/>
+      <stop offset="100%" stop-color="#1a3f50"/>
+    </linearGradient>
+    <linearGradient id="aq-cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4a5a63"/><stop offset="35%" stop-color="#cfdbe1"/>
+      <stop offset="70%" stop-color="#7e8d96"/><stop offset="100%" stop-color="#3e4c55"/>
+    </linearGradient>
+    <radialGradient id="aq-floor" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#000" stop-opacity=".5"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="450" rx="112" ry="20" fill="url(#aq-floor)"/>
+  <rect x="172" y="62" width="56" height="44" rx="18" fill="url(#aq-cap)"/>
+  <rect x="184" y="104" width="32" height="18" rx="4" fill="#2f5a68"/>
+  <path d="M200 122c66 0 106 52 106 148s-40 168-106 168S94 366 94 270 134 122 200 122z" fill="url(#aq-glass)"/>
+  <path d="M200 122c66 0 106 52 106 148s-40 168-106 168S94 366 94 270 134 122 200 122z" fill="none" stroke="#cbe9f2" stroke-opacity=".4" stroke-width="2"/>
+  <path d="M132 200c-10 40-10 106 4 146" stroke="#ffffff" stroke-opacity=".35" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M272 216c6 34 6 90-2 122" stroke="#ffffff" stroke-opacity=".12" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <text x="200" y="268" text-anchor="middle" font-family="Georgia,serif" font-size="12" letter-spacing="3" fill="#f2fbff" opacity=".95">GIORGIO ARMANI</text>
+  <text x="200" y="300" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="1" fill="#eaf7fc" opacity=".9">Acqua di Giò</text>
+</svg>

@@ -1,0 +1,5 @@
+# Fallback redirects (netlify.toml takes precedence when both are present)
+/shop            /shop.html          200
+/products/:id    /product.html?id=:id 200
+/cart            /cart.html          200
+/contact         /contact.html       200

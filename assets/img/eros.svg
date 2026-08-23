@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-label="Eros by Versace bottle">
+  <defs>
+    <linearGradient id="er-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4f8a"/><stop offset="20%" stop-color="#7fbdf0"/>
+      <stop offset="50%" stop-color="#2f6fb5"/><stop offset="78%" stop-color="#6aa9e2"/>
+      <stop offset="100%" stop-color="#17406f"/>
+    </linearGradient>
+    <linearGradient id="er-gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a6a2d"/><stop offset="35%" stop-color="#f5e0a6"/>
+      <stop offset="65%" stop-color="#c9a75f"/><stop offset="100%" stop-color="#7a5c26"/>
+    </linearGradient>
+    <radialGradient id="er-floor" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#000" stop-opacity=".5"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="452" rx="110" ry="20" fill="url(#er-floor)"/>
+  <rect x="166" y="56" width="68" height="50" rx="6" fill="url(#er-gold)"/>
+  <rect x="180" y="104" width="40" height="16" rx="3" fill="#2a5c93"/>
+  <path d="M118 120h164a22 22 0 0 1 22 22v250a42 42 0 0 1-42 42H138a42 42 0 0 1-42-42V142a22 22 0 0 1 22-22z" fill="url(#er-glass)"/>
+  <path d="M118 120h164a22 22 0 0 1 22 22v250a42 42 0 0 1-42 42H138a42 42 0 0 1-42-42V142a22 22 0 0 1 22-22z" fill="none" stroke="#cfe6fb" stroke-opacity=".4" stroke-width="2"/>
+  <rect x="128" y="148" width="22" height="248" rx="11" fill="#ffffff" opacity=".16"/>
+  <circle cx="200" cy="252" r="46" fill="none" stroke="url(#er-gold)" stroke-width="3"/>
+  <circle cx="200" cy="252" r="34" fill="none" stroke="url(#er-gold)" stroke-width="1.5" opacity=".7"/>
+  <path d="M186 240h28M186 252h28M186 264h28" stroke="url(#er-gold)" stroke-width="3" stroke-linecap="round"/>
+  <text x="200" y="336" text-anchor="middle" font-family="Georgia,serif" font-size="24" letter-spacing="8" fill="#f6e6b8">EROS</text>
+  <text x="200" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="10" letter-spacing="5" fill="#dbeafd" opacity=".85">VERSACE</text>
+</svg>
