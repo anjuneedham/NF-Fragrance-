@@ -11,7 +11,10 @@
   skip_processing = false
 
 [build.processing.html]
-  pretty_urls = true
+  # Off on purpose: every internal link already includes .html, so pretty_urls
+  # would 301 each one to its extensionless form and fight the alias rewrites
+  # at the bottom of this file. The aliases below give you clean URLs anyway.
+  pretty_urls = false
 
 [[headers]]
   for = "/*"
