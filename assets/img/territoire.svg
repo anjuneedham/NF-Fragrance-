@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-label="Territoire by Yves De Sistelle bottle">
+  <defs>
+    <linearGradient id="tr-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0e2a24"/><stop offset="20%" stop-color="#2f6a58"/>
+      <stop offset="48%" stop-color="#12362d"/><stop offset="76%" stop-color="#28584a"/>
+      <stop offset="100%" stop-color="#0b201b"/>
+    </linearGradient>
+    <linearGradient id="tr-gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a6a2d"/><stop offset="35%" stop-color="#f0d99a"/>
+      <stop offset="65%" stop-color="#c2a05a"/><stop offset="100%" stop-color="#7d5f28"/>
+    </linearGradient>
+    <radialGradient id="tr-floor" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#000" stop-opacity=".55"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="452" rx="104" ry="20" fill="url(#tr-floor)"/>
+  <rect x="176" y="48" width="48" height="58" rx="4" fill="url(#tr-gold)"/>
+  <rect x="184" y="104" width="32" height="16" rx="2" fill="#1b3b32"/>
+  <path d="M136 120h128a20 20 0 0 1 20 20v270a30 30 0 0 1-30 30H146a30 30 0 0 1-30-30V140a20 20 0 0 1 20-20z" fill="url(#tr-glass)"/>
+  <path d="M136 120h128a20 20 0 0 1 20 20v270a30 30 0 0 1-30 30H146a30 30 0 0 1-30-30V140a20 20 0 0 1 20-20z" fill="none" stroke="#8fd0bb" stroke-opacity=".3" stroke-width="2"/>
+  <rect x="148" y="146" width="20" height="256" rx="10" fill="#ffffff" opacity=".15"/>
+  <rect x="140" y="250" width="120" height="2" fill="url(#tr-gold)" opacity=".9"/>
+  <text x="200" y="292" text-anchor="middle" font-family="Georgia,serif" font-size="21" letter-spacing="3" fill="#f2e3bb">TERRITOIRE</text>
+  <text x="200" y="316" text-anchor="middle" font-family="Georgia,serif" font-size="10" letter-spacing="4" fill="#bcd8cd" opacity=".85">YVES DE SISTELLE</text>
+  <rect x="140" y="336" width="120" height="2" fill="url(#tr-gold)" opacity=".9"/>
+</svg>
